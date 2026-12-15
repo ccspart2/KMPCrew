@@ -57,10 +57,12 @@ flowchart LR
 ## Quick start
 
 ```bash
-# while it is unreleased, from a local checkout
-/plugin marketplace add /path/to/KMPCrew
+/plugin marketplace add ccspart2/KMPCrew
 /plugin install kmpcrew@kmpcrew
 ```
+
+0.1.0 is a preview: it has not yet run end to end on a real project (see [the test plan](docs/TEST-PLAN.md)).
+Setup offers the audited skill pack from the same marketplace.
 
 Then, inside your KMP project:
 
