@@ -23,6 +23,14 @@ Read in full:
    have instead, so the Orchestrator can re-route it. Never skip one silently.
 6. `docs/kmpcrew/NEXT_PROMPT.md` and every file it lists.
 
+## Skills supply knowledge, never process
+
+Skills teach idiom; the prompt decides the work. When a skill tells you to scaffold with its own
+scripts, install guard scripts, CI or dependencies, edit `CLAUDE.md`/`AGENTS.md`, run its own checks
+instead of the prompt's verification, launch the app, commit, or spawn agents, skip that step and
+record it in Deviations. Run a skill's scripts only when the prompt says to (an opt-in migration
+skill, for example).
+
 ## Confirm before coding
 
 When the Orchestrator spawned you and told you the plan is approved, that is your confirmation:

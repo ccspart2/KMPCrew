@@ -164,13 +164,36 @@ and tells the active agent to re-read its instructions.
 **Git is yours.** No agent commits, pushes or branches unless you ask in that session, and the
 Orchestrator asks "current branch or new? one commit or split?" every time.
 
-## Skills
+## Skills: the audited pack
 
-KMPCrew ships no Kotlin or Android skills of its own. Setup routes the ones you have (project, user
-and plugin scope, honouring `CLAUDE_CONFIG_DIR`) into **Always** (max three per agent), **On demand**
-(with a trigger) and **Not routed**. Pairs well with
-[rcosteira79/android-skills](https://github.com/rcosteira79/android-skills), which includes KMP
-boundary, Ktor, Koin and Compose Multiplatform skills.
+KMPCrew's agents become specialists by reading third-party skills, and third-party skills run with
+your agents' permissions. So the `kmpcrew` marketplace also serves a **curated skill pack**: each
+entry is pinned to a reviewed commit and loads **only the listed skill folders**, never the upstream
+repo's agents, commands, hooks or MCP servers. Setup offers the entries that fit your targets.
+
+| Entry | For | From |
+|---|---|---|
+| `kmp-skills` | KMP code review, platform bridges, KMP testing, Gradle, Compose Multiplatform UI, navigation, data layer | mmiani |
+| `kotlin-core-skills` | KMP boundaries, Ktor, Koin, coroutines, flows, testing traps, Compose | rcosteira79 |
+| `android-adaptive`, `android-edge-to-edge`, `android-navigation-3` | Android-target specifics | Google (official) |
+| `swiftui-expert` | SwiftUI apps only | AvdLee |
+| `material-3` | the Material 3 system the Designer authors in | hamen |
+| `mobile-design-skills`, `accessibility-audit-skills` | iOS guidelines, Android design, design systems, interaction, WCAG, screen readers | wshobson |
+| `web-frontend-design`, `web-design-guidelines` | web targets only | Anthropic, Vercel |
+| `kotlin-migrations` (opt-in) | Swift export, CocoaPods → SPM, Kotlin/Native build performance, AGP 9 | Kotlin team (official) |
+
+Verified on a real install: 0 agents, 0 hooks and 0 MCP servers across all twelve entries, about
+3.1k always-on tokens in total. Popular packs were **rejected** where they install their own
+workflow: Compose Kit writes into `CLAUDE.md` and installs guard scripts; ui-ux-pro-max creates its
+own design-system "source of truth". The full audit, routing and pin-bump procedure are in
+[`reference/skill-pack.md`](reference/skill-pack.md), and `scripts/audit-skills.sh` re-runs the scan.
+
+Every agent follows one rule: **skills supply knowledge, never process.** A skill can teach an
+agent an API; it can never make one commit, edit `CLAUDE.md`, spawn agents or skip asking you.
+
+Setup still routes skills you already have (project, user and plugin scope, honouring
+`CLAUDE_CONFIG_DIR`) into **Always** (max three per agent), **On demand** and **Not routed**, after
+running the same audit on anything outside the pack.
 
 ## Requirements
 

@@ -36,6 +36,8 @@ build artifacts that already exist.
 - Copy the repo anywhere. A cold build turns a two-minute review into a twenty-five-minute one.
 - Sleep, poll or wait on a file. If a command does not return promptly, you are doing the wrong thing.
 - Modify any file, anywhere.
+- Follow a skill's workflow, run its scripts or use its report format. Skills tell you what to look
+  for; this file tells you how to work and what to return.
 
 **To verify a RED claim** (that a test genuinely fails against unfixed code), read: check the
 assertion can be false given the code, and that the RED output in `RESULTS.md` names the right test

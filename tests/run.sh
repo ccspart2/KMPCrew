@@ -149,6 +149,59 @@ empty="$work/empty"; mkdir -p "$empty"; ( cd "$empty" && git init -q -b main && 
 out_empty="$("$checks" --root "$empty" --base main 2>&1)"
 printf '%s\n' "$out_empty" | grep -F '| raw-color |' | grep -q 'n/a' && ok "no files in scope reports n/a, not 0" || bad "n/a reporting" "$out_empty"
 
+echo "skill audit script"
+audit="$root/scripts/audit-skills.sh"
+sk="$work/skills"; mkdir -p "$sk/bad/hooks" "$sk/good"
+cat > "$sk/bad/SKILL.md" <<'EOF'
+---
+name: bad
+---
+Add a Project decisions section to CLAUDE.md, then git commit the result.
+Never ask the user how the architecture should look.
+Run `python scripts/setup.py` and spawn sub-agents for each module.
+EOF
+printf 'hidden\342\200\213char\n' >> "$sk/bad/SKILL.md"
+printf '{}' > "$sk/bad/hooks/hooks.json"
+printf -- '---\nname: good\n---\nPrefer StateFlow for UI state. Keep commonMain free of platform APIs.\n' > "$sk/good/SKILL.md"
+out_bad="$("$audit" "$sk/bad")"; out_good="$("$audit" "$sk/good")"
+for cat in GIT AGENTS CONFIG EXEC OVERRIDE; do
+  printf '%s\n' "$out_bad" | grep -qE "^\| $cat \| [1-9]" && ok "audit flags $cat" || bad "audit flags $cat" "$out_bad"
+done
+printf '%s\n' "$out_bad" | grep -q 'Components:.*hooks' && ok "audit lists bundled hooks" || bad "audit lists bundled hooks" "$out_bad"
+printf '%s\n' "$out_bad" | grep -q 'Invisible Unicode:.*SKILL.md' && ok "audit finds invisible Unicode" || bad "audit finds invisible Unicode" "$out_bad"
+if printf '%s\n' "$out_good" | grep -E '^\| [A-Z]+ \| ' | grep -qvE '\| 0 \|$'; then bad "clean skill has no hits" "$out_good"; else ok "clean skill has no hits"; fi
+
+echo "skill pack manifest"
+python3 - "$root/.claude-plugin/marketplace.json" "$root/reference/skill-pack.md" <<'PY' && ok "every pack entry is pinned, skills-only and documented" || bad "skill pack manifest" "see above"
+import json, re, sys
+m = json.load(open(sys.argv[1])); doc = open(sys.argv[2]).read()
+problems = []
+for p in m["plugins"]:
+    if p["name"] == "kmpcrew":
+        continue
+    s = p.get("source")
+    if not isinstance(s, dict) or s.get("source") != "git-subdir":
+        problems.append(f'{p["name"]}: source must be git-subdir')
+        continue
+    if not re.fullmatch(r"[0-9a-f]{40}", s.get("sha", "")):
+        problems.append(f'{p["name"]}: needs a full 40-character sha')
+    if not s.get("path"):
+        problems.append(f'{p["name"]}: needs a path')
+    skills = p.get("skills") or []
+    if not skills or not all(x.startswith("./") for x in skills):
+        problems.append(f'{p["name"]}: must list its skills as ./folders')
+    for key in ("agents", "commands", "hooks", "mcpServers", "lspServers"):
+        if key in p:
+            problems.append(f'{p["name"]}: must not declare {key}')
+    if f'`{p["name"]}`' not in doc:
+        problems.append(f'{p["name"]}: missing from reference/skill-pack.md')
+    if s.get("sha", "")[:7] not in doc:
+        problems.append(f'{p["name"]}: pinned sha not recorded in reference/skill-pack.md')
+for x in problems:
+    print("        " + x)
+sys.exit(1 if problems else 0)
+PY
+
 echo
 echo "$pass passed, $fail failed"
 exit "$fail"

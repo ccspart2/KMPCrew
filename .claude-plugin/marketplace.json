@@ -1,6 +1,6 @@
 {
   "name": "kmpcrew",
-  "description": "KMPCrew: a crew for Kotlin Multiplatform development.",
+  "description": "KMPCrew: a crew for Kotlin Multiplatform development, plus an audited skill pack. Every pack entry is pinned to a reviewed commit and loads only the listed skill folders: no agents, commands, hooks or MCP servers from upstream. See reference/skill-pack.md.",
   "owner": {
     "name": "Charlie Castro",
     "email": "ccspart2@gmail.com"
@@ -11,6 +11,202 @@
       "source": "./",
       "description": "A crew for Kotlin Multiplatform development: Orchestrator, Designer, Coder and QA.",
       "version": "0.1.0"
+    },
+    {
+      "name": "kmp-skills",
+      "description": "Skill pack (audited): Kotlin Multiplatform review, platform bridges, KMP testing, Gradle governance, Compose Multiplatform UI, navigation, data layer, architecture review. Skills only from mmiani/kotlin-kmp-claude-agent-skills; its agents and orchestration hooks are excluded.",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/mmiani/kotlin-kmp-claude-agent-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "mmiani/kotlin-kmp-claude-agent-skills",
+        "path": "skills",
+        "ref": "main",
+        "sha": "939786cb13b49daacea7d5fb0a10877b6005e6be"
+      },
+      "skills": [
+        "./kotlin-kmp-code-review",
+        "./kotlin-platform-kmp-bridges",
+        "./kotlin-testing-kmp",
+        "./kotlin-build-kmp-gradle-governance",
+        "./kotlin-ui-compose-multiplatform",
+        "./kotlin-ui-adaptive-resources",
+        "./kotlin-navigation-compose-multiplatform",
+        "./kotlin-data-kmp-data-layer",
+        "./kotlin-project-architecture-review"
+      ]
+    },
+    {
+      "name": "kotlin-core-skills",
+      "description": "Skill pack (audited): KMP boundaries, Ktor, Koin, coroutines, flows, testing traps (including the commonTest-fails-on-iOS trap), Compose and Compose Multiplatform. Skills only from rcosteira79/android-skills.",
+      "license": "MIT",
+      "homepage": "https://github.com/rcosteira79/android-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "rcosteira79/android-skills",
+        "path": "plugins/android-skills/skills",
+        "ref": "main",
+        "sha": "fa39ae26f224fac45b32280f66ac839ae57b4c64"
+      },
+      "skills": [
+        "./kmp-boundaries",
+        "./kmp-ktor",
+        "./koin",
+        "./kotlin-coroutines",
+        "./kotlin-flows",
+        "./android-testing",
+        "./compose"
+      ]
+    },
+    {
+      "name": "android-adaptive",
+      "description": "Skill pack (audited, Android target): Google's official adaptive-layout skill. One folder from android/skills.",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/android/skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "android/skills",
+        "path": "jetpack-compose",
+        "ref": "main",
+        "sha": "be1f7881aa19e20341208930ef7527eaca102d83"
+      },
+      "skills": ["./adaptive"]
+    },
+    {
+      "name": "android-edge-to-edge",
+      "description": "Skill pack (audited, Android target): Google's official edge-to-edge skill. One folder from android/skills.",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/android/skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "android/skills",
+        "path": "system",
+        "ref": "main",
+        "sha": "be1f7881aa19e20341208930ef7527eaca102d83"
+      },
+      "skills": ["./edge-to-edge"]
+    },
+    {
+      "name": "android-navigation-3",
+      "description": "Skill pack (audited, Android target): Google's official Navigation 3 skill. One folder from android/skills.",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/android/skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "android/skills",
+        "path": "navigation",
+        "ref": "main",
+        "sha": "be1f7881aa19e20341208930ef7527eaca102d83"
+      },
+      "skills": ["./navigation-3"]
+    },
+    {
+      "name": "swiftui-expert",
+      "description": "Skill pack (audited, SwiftUI projects only): SwiftUI state, composition, layout, performance and accessibility. One folder from AvdLee/SwiftUI-Agent-Skill.",
+      "license": "MIT",
+      "homepage": "https://github.com/AvdLee/SwiftUI-Agent-Skill",
+      "source": {
+        "source": "git-subdir",
+        "url": "AvdLee/SwiftUI-Agent-Skill",
+        "path": "skills",
+        "ref": "main",
+        "sha": "5d05fea14f6a570b347ff20326a874ed8e4e5c0b"
+      },
+      "skills": ["./swiftui-expert-skill"]
+    },
+    {
+      "name": "material-3",
+      "description": "Skill pack (audited, Designer): Material Design 3 tokens, components, theming and compliance audit. From hamen/material-3-skill.",
+      "license": "MIT",
+      "homepage": "https://github.com/hamen/material-3-skill",
+      "source": {
+        "source": "git-subdir",
+        "url": "hamen/material-3-skill",
+        "path": "skills",
+        "ref": "master",
+        "sha": "14385f2bf3804d8779f8b4db2604211f1e70b4c1"
+      },
+      "skills": ["./material-3"]
+    },
+    {
+      "name": "mobile-design-skills",
+      "description": "Skill pack (audited, Designer and QA): iOS Human Interface Guidelines, Android design, design-system patterns, interaction design, accessibility. Skills only from wshobson/agents' ui-design plugin; its ui-designer, design-system-architect and accessibility-expert agents and its commands are excluded.",
+      "license": "MIT",
+      "homepage": "https://github.com/wshobson/agents",
+      "source": {
+        "source": "git-subdir",
+        "url": "wshobson/agents",
+        "path": "plugins/ui-design/skills",
+        "ref": "main",
+        "sha": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53"
+      },
+      "skills": [
+        "./mobile-ios-design",
+        "./mobile-android-design",
+        "./design-system-patterns",
+        "./interaction-design",
+        "./accessibility-compliance"
+      ]
+    },
+    {
+      "name": "accessibility-audit-skills",
+      "description": "Skill pack (audited, QA and Designer): WCAG 2.2 audit patterns and screen-reader testing. Skills only from wshobson/agents' accessibility-compliance plugin.",
+      "license": "MIT",
+      "homepage": "https://github.com/wshobson/agents",
+      "source": {
+        "source": "git-subdir",
+        "url": "wshobson/agents",
+        "path": "plugins/accessibility-compliance/skills",
+        "ref": "main",
+        "sha": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53"
+      },
+      "skills": ["./wcag-audit-patterns", "./screen-reader-testing"]
+    },
+    {
+      "name": "web-frontend-design",
+      "description": "Skill pack (audited, web targets only): Anthropic's frontend-design skill for distinctive web UI. One folder from anthropics/skills.",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/anthropics/skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "anthropics/skills",
+        "path": "skills",
+        "ref": "main",
+        "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "skills": ["./frontend-design"]
+    },
+    {
+      "name": "web-design-guidelines",
+      "description": "Skill pack (audited, web targets only): Vercel's Web Interface Guidelines audit, with its rules bundled at this commit (no network fetch). One folder from vercel-labs/agent-skills.",
+      "homepage": "https://github.com/vercel-labs/agent-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "vercel-labs/agent-skills",
+        "path": "skills",
+        "ref": "main",
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+      },
+      "skills": ["./web-design-guidelines"]
+    },
+    {
+      "name": "kotlin-migrations",
+      "description": "Opt-in skill pack (audited, Coder only, only when the approved item IS the migration): the Kotlin team's official Swift export, CocoaPods-to-SPM, Kotlin/Native build performance and AGP 9 migration skills. These run their own scripts. From Kotlin/kotlin-agent-skills; its MCP server is excluded.",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/Kotlin/kotlin-agent-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "Kotlin/kotlin-agent-skills",
+        "path": "skills",
+        "ref": "main",
+        "sha": "698af2dc51df8052a29284f14e6494805c23989d"
+      },
+      "skills": [
+        "./kotlin-native-swift-export-migration",
+        "./kotlin-tooling-cocoapods-spm-migration",
+        "./kotlin-tooling-native-build-performance",
+        "./kotlin-tooling-agp9-migration"
+      ]
     }
   ]
 }

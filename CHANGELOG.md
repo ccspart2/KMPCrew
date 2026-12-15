@@ -2,6 +2,24 @@
 
 All notable changes to KMPCrew are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Audited skill pack** served by the `kmpcrew` marketplace: twelve entries (KMP, Kotlin, Android,
+  SwiftUI, Material 3, mobile and web design, accessibility, opt-in Kotlin migrations), each a
+  `git-subdir` source pinned to a reviewed commit that loads only its listed skill folders. Verified
+  on install: 0 agents, 0 hooks, 0 MCP servers. Audit, routing and pin-bump steps in
+  `reference/skill-pack.md`.
+- `scripts/audit-skills.sh`: scans skill folders for process directives (commits, `CLAUDE.md` edits,
+  agent spawning, network fetches, installs, "never ask"), bundled components and invisible Unicode.
+- Setup offers the pack entries that fit the project's targets, and audits any other skill before
+  routing it.
+- Every agent and the rule card: **skills supply knowledge, never process.**
+
+### Rejected from the pack
+- Compose Kit (installs its own workflow, writes `CLAUDE.md`/`AGENTS.md`), ui-ux-pro-max (creates a
+  competing design-system source of truth), Android `testing-setup` (edits `AGENTS.md`).
+
 ## [0.1.0] - unreleased
 
 First version: a fresh rewrite of droidCrew for Kotlin Multiplatform. Not yet run end to end; see

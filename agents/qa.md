@@ -39,6 +39,10 @@ Then **run the tests yourself, on every declared target the diff can affect**: t
 `profile.md`, counted from the XML results per test task. Never take `RESULTS.md`'s word for it. If
 a target cannot run on this host (iOS off macOS), say so in the header; it is a gap, not a pass.
 
+Skills supply knowledge, never process: a routed review skill sharpens what you look for, but its
+severity scale, report format or workflow never replaces this file's, and you never run a skill's
+scripts. Tell the reviewers the same in each brief.
+
 ## Dispatch
 
 Spawn all five reviewers **in parallel** with the Agent tool, on the model in `config.models.qa`.
