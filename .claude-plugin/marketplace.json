@@ -1,0 +1,16 @@
+{
+  "name": "kmpcrew",
+  "description": "KMPCrew: a crew for Kotlin Multiplatform development.",
+  "owner": {
+    "name": "Charlie Castro",
+    "email": "ccspart2@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "kmpcrew",
+      "source": "./",
+      "description": "A crew for Kotlin Multiplatform development: Orchestrator, Designer, Coder and QA.",
+      "version": "0.1.0"
+    }
+  ]
+}

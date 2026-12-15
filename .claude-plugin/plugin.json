@@ -1,0 +1,25 @@
+{
+  "name": "kmpcrew",
+  "displayName": "KMPCrew",
+  "version": "0.1.0",
+  "description": "A crew for Kotlin Multiplatform development: Orchestrator, Designer, Coder and QA (five parallel reviewers), from design in Claude Design to verified builds on every target the project declares.",
+  "author": {
+    "name": "Charlie Castro",
+    "email": "ccspart2@gmail.com"
+  },
+  "homepage": "https://github.com/ccspart2/KMPCrew",
+  "repository": "https://github.com/ccspart2/KMPCrew",
+  "license": "MIT",
+  "keywords": [
+    "kotlin",
+    "kotlin-multiplatform",
+    "kmp",
+    "compose-multiplatform",
+    "android",
+    "ios",
+    "swiftui",
+    "agents",
+    "qa",
+    "design"
+  ]
+}

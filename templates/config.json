@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "models": { "orchestrator": "opus", "designer": "opus", "coder": "sonnet", "qa": "opus" },
+  "backlog": { "source": "file", "itemPrefix": "KC", "repo": null },
+  "git": { "base": "main" },
+  "design": { "available": false, "systemArtifact": null, "mirror": "docs/kmpcrew/DESIGN.md" },
+  "paths": { "plan": "docs/kmpcrew/items/{item}/plan.md" },
+  "guard": { "enabled": true }
+}
